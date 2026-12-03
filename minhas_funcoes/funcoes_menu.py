@@ -1,45 +1,10 @@
-class BibliotecaError(Exception):
-    """Base: o loop pode capturar todos os erros do sistema com ela."""
+from funcoes_biblioteca import BibliotecaError
 
 class ArquivoInvalidoError(BibliotecaError):
     pass
 
 class InstrucaoErradaError(BibliotecaError):
     pass
-
-def lerInt(msg: str):
-    """Pede um número inteiro até o usuário digitar certo."""
-    while True:
-        try:
-            return int(input(msg))
-        except ValueError:
-            print("Digite apenas números inteiros.")
-
-def tentarAteDarCerto(acao):
-    """
-    Executa uma ação (função sem argumentos). Se der erro de regra,
-    mostra a mensagem e pergunta se quer tentar de novo.
-    Se der certo, mostra o resultado e volta pro menu.
-    """
-    while True:
-        try:
-            resultado = acao()
-            if resultado:
-                print(resultado)
-            return
-        except ArquivoInvalidoError as e:
-            print(f"Problema nos dados: {e}")
-            return  # repetir não adianta
-        except OSError as e:
-            print(f"Não foi possível acessar o arquivo: {e}")
-            return
-        except (BibliotecaError, ValueError, TypeError) as e:
-            print(e)
-            if input("Tentar de novo? (s/n): ").strip().lower() != "s":
-                return
-        except Exception as e:  # rede de segurança, sempre por último
-            print(f"Erro inesperado: {e}")
-            return
 
 def instrucoes(num: int):
     if num < 1 or num > 6:
@@ -99,4 +64,3 @@ def instrucoes(num: int):
     if num == 6:
         return"""
             """
-#print(instrucoes(5))
