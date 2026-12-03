@@ -1,0 +1,7 @@
+id;titulo;autor;ano;edição;editora;classificação;gênero;estado
+1;Dom Casmurro;Machado de Assis;2017;1;Panapaná;Literatura Nacional;Romance;ativo
+2;Comidas como Cultura;Massimo Montanari;2024;3;Senac São Paulo;Gastronomia;História;ativo
+3;O Hobbit;J.R.R. Tolkien;2019;1;HarperCollins;Literatura Estrangeira;Fantasia;ativo
+4;Fazendo meu filme 1;Paula Pimenta;2008;1;Editora Gutenberg;Literatura Infantojuvenil;Romance;ativo
+5;Psicopato;Wesley Mercês;2026;1;independente;HQ;Humor;ativo
+6;crime e castigo;dostoievski;1876;45;sei la;romance;sei la;ativo

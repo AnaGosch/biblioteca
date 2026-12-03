@@ -1,0 +1,11 @@
+===== RELATÓRIO DA BIBLIOTECA =====
+Data de geração: 03/12/2026 11:15:03
+
+Livros cadastrados: 6
+Usuários cadastrados: 4
+Livros emprestados: 2
+Livros disponíveis: 4
+
+----- Livros emprestados por usuário -----
+O Hobbit -> Ana Souza (desde 02/12/2026 16:11:02)
+Psicopato -> Nayara Lima (desde 02/12/2026 23:28:11)

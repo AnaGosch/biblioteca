@@ -1,0 +1,7 @@
+
+Retorna False se a chave 'ativo' não existir naquele dicionário
+ativos = [u for u in usuarios if u.get("ativo") is True]
+
+❀° ┄───╮
+     
+     ╰───┄ °❀
