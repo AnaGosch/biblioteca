@@ -1,0 +1,145 @@
+﻿IFC-Camboriú
+Bacharelado em Sistemas de Informação
+Algoritmos e Programação de Computadores II - prof. Rafael Speroni
+Atividade Avaliativa Prática — Manipulação de Arquivos de Texto
+Tema sugerido: "Sistema de Controle de Biblioteca"
+
+
+Arquivos criados na aula do dia 12/11 (pasta /dados e funcoes.py):
+https://github.com/rafaelsperoni/algoritmos2_2026/tree/main/livros 
+________________
+
+
+1. Contexto
+Você foi contratado para desenvolver um módulo de software para uma pequena biblioteca comunitária. O sistema deve ser capaz de cadastrar livros e usuários, consultar o acervo, registrar empréstimos e devoluções e gerar relatórios, utilizando arquivos de texto (.txt) como mecanismo de persistência dos dados. Toda a lógica deve ser organizada em  funções ou procedimentos próprios, evitando código monolítico.
+________________
+
+
+2. Objetivos de Aprendizagem
+Ao final da atividade, o estudante deverá ser capaz de:
+* Ler e escrever dados em arquivos de texto utilizando exclusivamente as funções nativas da linguagem;
+* Criar e utilizar funções/procedimentos com parâmetros e retorno;
+* Relacionar dados entre múltiplos arquivos por meio de identificadores (chaves);
+* Aplicar estruturas de controle (condicionais e repetição);
+* Manipular strings e converter tipos de dados;
+________________
+
+
+3. Especificações Técnicas da Linguagem
+A atividade deverá ser desenvolvida obrigatoriamente na linguagem Python.
+Restrição importante — manipulação de arquivos:
+* Não é permitido utilizar bibliotecas externas ou módulos auxiliares para a manipulação de arquivos, tais como pandas, csv, json, pickle, numpy, pathlib, shutil, entre outros.
+* A manipulação de arquivos deve ser feita exclusivamente com as funções nativas vistas em aula, a saber:
+   * open() — para abrir o arquivo (nos modos "r", "w", "a", "r+", etc.);
+   * .read(), .readline(), .readlines() — para leitura;
+   * .write() ou .writelines() — para escrita;
+   * .close() — para fechar o arquivo;
+   * .strip(), .split() — para tratamento das linhas lidas.
+* Recomenda-se o uso de estruturas de repetição (for/while) para percorrer as linhas dos arquivos, e de listas para armazenar temporariamente os registros quando necessário (ex.: ao remover uma linha de um arquivo, reescrevê-lo).
+Observação: o uso de with open(...) as f: é permitido e recomendado como boa prática (garante o fechamento automático do arquivo), desde que não se recorra a módulos externos. 
+________________
+________________
+4. Estrutura de Arquivos
+O sistema deve trabalhar com quatro arquivos de texto para a persistência dos dados:
+Arquivo
+	Conteúdo
+	Formato de cada linha
+	livros.txt
+	Acervo de livros
+	codigo;titulo;autor;ano
+	usuarios.txt
+	Usuários cadastrados
+	id;nome;email
+	emprestimos.txt
+	Empréstimos ativos
+	codigo_livro;id_usuario;data;data_devolucao;status
+	relatorio.txt
+	Relatório gerado pelo sistema
+	(livre, conforme escolha do desenvolvedor)
+	Exemplo de livros.txt:
+1;Dom Casmurro;Machado de Assis;1899
+2;O Cortiço;Aluísio Azevedo;1890
+3;Grande Sertão: Veredas;João Guimarães Rosa;1956
+Exemplo de usuarios.txt:
+1;Ana Souza;ana@email.com
+2;Bruno Lima;bruno@email.com
+Exemplo de emprestimos.txt:
+2;1;2026-11-10;;ativo
+3;2;2026-11-11;2026-11-15;devolvido
+Observe que o empréstimo guarda apenas o código do livro e o id do usuário. O nome do usuário ou o título do livro não são gravados aqui. Quando necessário, eles devem ser obtidos consultando usuarios.txt e livros.txt no momento da exibição ou para o relatório.
+________________
+
+
+________________
+* 5. Requisitos Funcionais
+O programa deve apresentar um menu interativo no console com as seguintes opções:
+* 5.1 Cadastrar livro
+* Solicitar:  título, autor e ano de publicação  (codigo calculado).
+* Validar se o código já existe (consultando livros.txt).
+* Gravar o registro em livros.txt.
+* Função obrigatória: cadastrarLivro()
+* 5.2 Cadastrar usuário
+* Solicitar: , nome e email  (id calculado).
+* Validar se o id já existe (consultando usuarios.txt).
+* Gravar o registro em usuarios.txt.
+* Função obrigatória: cadastrarUsuario()
+* 5.3 Listar livros
+* Ler livros.txt e exibir todos os registros formatados.
+* Se o arquivo não existir, informar "Nenhum livro cadastrado".
+* Função obrigatória: listarLivros()
+* 5.4 Listar usuários
+* Ler usuarios.txt e exibir todos os registros formatados.
+* Se o arquivo não existir, informar "Nenhum usuário cadastrado".
+* Função obrigatória: listarUsuarios()
+* 5.5 Buscar livro por título
+* Solicitar um termo de busca e exibir todos os livros cujo título contenha o termo (busca parcial, sem diferenciar maiúsculas/minúsculas).
+* Função obrigatória: buscarPorTitulo(termo)
+* 5.6 Registrar empréstimo
+* Solicitar o código do livro e o id do usuário.
+* Verificar se o livro existe (em livros.txt) e se o usuário existe (em usuarios.txt).
+* Verificar se o livro não está emprestado (consultando emprestimos.txt).
+* Gravar o empréstimo em emprestimos.txt no formato codigo_livro;id_usuario;data.
+   * A data pode ser obtida do sistema ou digitada pelo usuário (defina com sua turma).
+* Função obrigatória: registrarEmprestimo()
+* Funções auxiliares sugeridas: livroExiste(codigo), usuarioExiste(id), livroEstaEmprestado(codigo).
+* 5.7 Registrar devolução
+* Solicitar o código do livro.
+* Localizar o empréstimo correspondente em emprestimos.txt e removê-lo do arquivo.
+* Se não houver empréstimo ativo para o livro, informar ao usuário.
+* Função obrigatória: registrarDevolucao()
+* Dica: como Python não permite remover uma linha diretamente de um arquivo, leia todas as linhas para uma lista, regrave o arquivo sem a linha correspondente (usando open(..., "w")) e feche-o adequadamente.
+* 5.8 Gerar relatório
+* Criar o arquivo relatorio.txt contendo:
+   * Total de livros cadastrados;
+   * Total de usuários cadastrados;
+   * Quantidade de livros emprestados e disponíveis;
+   * Lista dos livros emprestados com o nome do usuário correspondente (obtido a partir de usuarios.txt, usando o id gravado em emprestimos.txt).
+* Exibir mensagem de confirmação ao usuário.
+* Função obrigatória: gerarRelatorio()
+* Função auxiliar sugerida: buscarNomeUsuario(id).
+* 5.9 Sair
+* Encerrar o programa de forma limpa.
+________________
+
+
+6. Requisitos Técnicos Obrigatórios
+1. Linguagem: Python (versão 3.x).
+2. Manipulação de arquivos: exclusivamente com open, .read/.readline/.readlines, .write, .close (e, opcionalmente, with open(...) as f:). É proibido o uso de pandas, csv, json, pickle, numpy, pathlib, shutil ou qualquer outro módulo/biblioteca para arquivos.
+3. Modularização: o programa deve conter, no mínimo, 8 funções/procedimentos próprios, além da função principal (main).
+4. Persistência: todos os dados devem ser lidos e gravados nos três arquivos .txt.
+5. Integridade referencial: o programa deve recusar empréstimos que referenciem livros ou usuários inexistentes.
+6. Tratamento de erros: o programa não deve "quebrar" diante de:
+   * Arquivo inexistente;
+   * Entrada inválida (ex.: letras onde se espera número);
+   * Código de livro ou id de usuário duplicado;
+   * Código de livro ou id de usuário inexistente.
+7. Organização: o código deve conter comentários explicando o propósito de cada função.
+________________
+
+
+7. Critérios de Avaliação
+
+
+O desenvolvimento deverá ser individual.
+Algumas das funções/procedimentos serão realizados em sala, a partir da discussão e com o auxílio do professor.
+A entrega da atividade será realizada no dia 03 de Dezembro, e a avaliação se dará mediante apresentação individual ao professor, e a resposta aos eventuais questionamentos.
