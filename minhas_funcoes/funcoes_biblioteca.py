@@ -29,6 +29,11 @@ class LivroJaDevolvidoError(BibliotecaError):
 class EmprestimoNaoEncontradoError(BibliotecaError):
     pass
 
+class DadoInvalidoError(BibliotecaError):
+    pass
+
+class EmailInvalidoError(BibliotecaError):
+    pass
 
 #?Funções
 
@@ -125,6 +130,8 @@ def cadastraDado(dados: list,nomeArq: str):
     Recebe uma lista com todos os dados do cabeçalho, sem ID, e o arquivo.txt
     Atualiza o arquivo e retorna um dicionário com os dados atualizados
     """
+    if ";" in dados:
+        raise DadoInvalidoError("Não pode ter ; neste campo")
     if not isinstance(dados, list) or not all(isinstance(d, str) for d in dados):
         raise TypeError("dados deve ser uma lista de strings.")
     if any(";" in d for d in dados):
@@ -459,4 +466,31 @@ def gerarRelatorio():
     with open("relatorio.txt", "w", encoding="utf-8") as arquivo:
         arquivo.write(texto)
     return "Relatório gerado com sucesso em relatorio.txt!"
-print(gerarRelatorio())
+
+#!Conferir os dados
+def confereLetra(dado: str):
+    """
+    Está função recebe um dado e confere se ele é alfabético ou não.
+    """
+    corrige = dado.replace(" ", "").lower()
+    if corrige.isalpha():
+        return True
+    raise DadoInvalidoError("Os dados deste campo são alfabéticos.")
+
+def confereNum(dado: str):
+    """
+    Está função recebe um dado e confere se ele é numérico ou não.
+    """
+    if dado.isdigit():
+        return True
+    raise DadoInvalidoError("Os dados deste campo são numéricos.")
+
+def confereEmail(email: str):
+    if not email or " "in email or ";" in email:
+        raise DadoInvalidoError("O email precisa ter o padrão: (exemplo@email.com)")
+    if email.count("@") != 1:
+        raise EmailInvalidoError("O email precisa ter o padrão: (exemplo@email.com)")
+    nome, dom = email.split("@")
+    if not nome or not dom or "." not in dom or dom.startswith(".") or nome.startswith(".") or dom.endswith("."):
+        raise EmailInvalidoError("Verifique a formatação do email (exemplo@email.com)")
+    return True
