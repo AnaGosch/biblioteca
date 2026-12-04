@@ -72,18 +72,19 @@ while True:
                 nome = str(input("Digite o nome do novo usuário: "))
                 sobrenome = str(input(f"Qual o sobrenome de {nome}? "))
                 email = str(input(f"Digite o email de {nome}: "))
-                print(fn.cadastraDado([nome,sobrenome,email,"ativo"], "users/users.txt"))
+                if fn.confereLetra(nome) and fn.confereLetra(sobrenome) and fn.confereEmail(email):
+                    print(fn.cadastraDado([nome.strip(),sobrenome.strip(),email,"ativo"], "users/users.txt"))
             #!Livro
             elif select == 2:
                 titulo = str(input("Digite o nome do livro: "))
                 autor = str(input("Digite o nome do autor: "))
-                ano = 0
                 ano = str(input("Digite qual ano foi lançada está edição do livro: "))
                 edicao = str(input("Digite, numericamente, qual a edição do livro: "))
                 editora = str(input("Digite qual a editora do livro: "))
                 classif = str(input("Digite qual a classificação do livro: "))
                 gen = str(input("Digite qual o genêro do livro: "))
-                print(fn.cadastraDado([titulo, autor, ano, edicao, editora, classif, gen, "ativo"], "livros/livros.txt"))
+                if fn.confereLetra(titulo) and fn.confereLetra(classif) and fn.confereLetra(gen) and fn.confereNum(ano) and fn.confereNum(edicao):                
+                    print(fn.cadastraDado([titulo.strip(), autor.strip(), ano.strip(), edicao.strip(), editora.strip(), classif.strip(), gen.strip(), "ativo"], "livros/livros.txt"))
             input("Pressione qualquer tecla: ")
         #!Informações
         elif menu == 3:
@@ -163,5 +164,7 @@ Espero que tenha gostado do tempo no
         print("Digite apenas números.")
     except fn.BibliotecaError as erro:
         print(erro)
+    except fnMenu.MenuError:
+        print("Nenhuma instrução.")
     except FileNotFoundError:
         print("Arquivo de dados não encontrado.")

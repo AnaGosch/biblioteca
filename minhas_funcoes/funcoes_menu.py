@@ -1,9 +1,10 @@
-from funcoes_biblioteca import BibliotecaError
+class MenuError(Exception):
+    """Base: o loop pode capturar todos os erros do sistema com ela."""
 
-class ArquivoInvalidoError(BibliotecaError):
+class ArquivoInvalidoError(MenuError):
     pass
 
-class InstrucaoErradaError(BibliotecaError):
+class InstrucaoErradaError(MenuError):
     pass
 
 def instrucoes(num: int):
@@ -61,6 +62,7 @@ def instrucoes(num: int):
         ou por parte de um título para ver se temos ele aqui na biblioteca
         ( ˶ˆ ᗜ ˆ˵ )
             """
-    if num == 6:
+    elif num == 6:
         return"""
+            Gera um relatório
             """

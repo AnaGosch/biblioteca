@@ -475,7 +475,7 @@ def confereLetra(dado: str):
     corrige = dado.replace(" ", "").lower()
     if corrige.isalpha():
         return True
-    raise DadoInvalidoError("Os dados deste campo são alfabéticos.")
+    raise DadoInvalidoError(f"Os dados de {dado} precisam ser alfabéticos.")
 
 def confereNum(dado: str):
     """
@@ -483,7 +483,7 @@ def confereNum(dado: str):
     """
     if dado.isdigit():
         return True
-    raise DadoInvalidoError("Os dados deste campo são numéricos.")
+    raise DadoInvalidoError(f"Os dados de {dado} precisam ser numéricos.")
 
 def confereEmail(email: str):
     if not email or " "in email or ";" in email:
